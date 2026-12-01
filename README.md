@@ -32,3 +32,11 @@ src/
     └── panels/             FileName, SavePdf, Compress, ImageExport, Status
 ```
 # PDF-Tools
+
+## Deploy
+
+Live at https://pdf.ghimirerc.com.np (Cloudflare Workers static assets).
+
+```bash
+npm run deploy
+```
