@@ -31,3 +31,4 @@ src/
     ├── DropZone, Toolbar, PageGrid, PageCard, EditorModal
     └── panels/             FileName, SavePdf, Compress, ImageExport, Status
 ```
+# PDF-Tools
