@@ -1,99 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PDF Workspace</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PDF Workspace</title>
 </head>
 <body>
-<header>
-  <h1>📄 PDF Workspace</h1>
-  <small>Upload → edit pages → add images/PDFs → export. Everything stays in memory until you download.</small>
-</header>
-
-<div class="layout">
-  <div class="work">
-    <div class="drop" id="drop"><strong>+ Add PDFs or Images</strong><br>click, drag &amp; drop, or press <b>⌘V / Ctrl+V</b> to paste an image (you can keep adding more any time)</div>
-    <input type="file" id="file" accept="application/pdf,image/*" multiple hidden>
-
-    <div class="toolbar">
-      <button class="btn" id="pasteBtn">📋 Paste image</button>
-      <button class="btn" id="selAll">Select all</button>
-      <button class="btn" id="selNone">Clear selection</button>
-      <button class="btn" id="rotSel" disabled>⟳ Rotate selected</button>
-      <button class="btn red" id="delSel" disabled>🗑 Remove selected</button>
-      <button class="btn" id="undo" disabled>↶ Undo</button>
-      <span class="hint" id="count"></span>
-    </div>
-    <div id="grid"><div class="empty">No pages yet — add a PDF or images above.</div></div>
-    <p class="hint">Click a page to select it (Shift/Ctrl/⌘ for multiple). Drag pages to reorder. Images become PDF pages automatically.</p>
-  </div>
-
-  <aside>
-    <div class="panel">
-      <h3>File name</h3>
-      <div class="inline"><input type="text" id="fname" placeholder="document" style="flex:1;padding:8px;font-size:14px;border:1px solid #ccc;border-radius:8px"><span style="align-self:center">.pdf</span></div>
-      <p class="hint">Auto-filled from the first file you upload. You can change it.</p>
-    </div>
-    <div class="panel">
-      <h3>1. Save as PDF</h3>
-      <label class="f">Image page size</label>
-      <select id="imgSize" style="width:100%"><option value="fit">Same as image</option><option value="a4">A4</option><option value="letter">Letter</option></select>
-      <button class="btn green full" id="exPdf" disabled>⬇ Download PDF</button>
-      <p class="hint">PDF pages keep original quality and selectable text.</p>
-    </div>
-    <div class="panel">
-      <h3>2. Compress to size</h3>
-      <div class="inline"><input type="number" id="target" value="500" min="1" step="any">
-        <select id="unit"><option value="1024">KB</option><option value="1048576">MB</option></select></div>
-      <button class="btn red full" id="exCmp" disabled>🗜 Compress &amp; Download</button>
-    </div>
-    <div class="panel">
-      <h3>3. Convert to images</h3>
-      <div class="inline">
-        <select id="imgFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
-        <select id="imgDpi"><option value="1.5">108 DPI</option><option value="2" selected>144 DPI</option><option value="3">216 DPI</option></select>
-      </div>
-      <label class="f">Max size per image (optional)</label>
-      <div class="inline"><input type="number" id="imgTarget" placeholder="no limit" min="1" step="any">
-        <select id="imgUnit"><option value="1024">KB</option><option value="1048576">MB</option></select></div>
-      <label class="f">Max width in pixels (optional)</label>
-      <input type="number" id="imgMaxW" placeholder="original" min="50" step="1" style="width:100%">
-      <button class="btn full" id="exImg" disabled>📷 Export pages as images</button>
-      <p class="hint">With a size limit, quality and dimensions are lowered automatically until each image fits. PNG becomes JPG when a limit is set (PNG can't be compressed by quality).</p>
-    </div>
-    <div class="panel">
-      <progress id="prog" max="100"></progress>
-      <div class="status" id="status">Ready.</div>
-      <div id="result"></div>
-    </div>
-  </aside>
-</div>
-
-<div id="modal"><div class="mbox">
-  <div class="mtabs"><button class="btn active" data-m="crop">✂ Crop</button><button class="btn" data-m="split">▥ Split</button>
-    <span style="flex:1"></span><button class="btn" id="mClose">Cancel</button><button class="btn green" id="mApply">Apply</button></div>
-  <div class="mrow" id="cropOpts">Drag on the image to select the area to keep. <button class="btn" id="cReset">Reset</button>
-    <label><input type="checkbox" id="cKeep"> Keep original page too</label></div>
-  <div class="mrow" id="splitOpts" style="display:none">Split into
-    <select id="sParts"><option>2</option><option>3</option><option>4</option></select> parts
-    <select id="sDir"><option value="v">side by side (vertical cuts)</option><option value="h">top to bottom (horizontal cuts)</option><option value="g">grid (both)</option></select></div>
-  <div id="stage"><canvas id="base"></canvas><canvas id="ov"></canvas></div>
-  <div class="hint">Works on image pages and PDF pages (a PDF page becomes an image after editing).</div>
-</div></div>
-
-<script src="js/core/utils.js"></script>
-<script src="js/core/state.js"></script>
-<script src="js/features/upload.js"></script>
-<script src="js/features/grid.js"></script>
-<script src="js/features/export-pdf.js"></script>
-<script src="js/features/compress.js"></script>
-<script src="js/features/export-images.js"></script>
-<script src="js/features/clipboard.js"></script>
-<script src="js/features/editor.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
